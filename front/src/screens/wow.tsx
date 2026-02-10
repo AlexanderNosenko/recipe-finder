@@ -1,15 +1,13 @@
 import { useCallback, useState } from 'react'
 import { Link } from 'react-router'
 import Ingredient from '../components/ingredient';
-
+import IngredientSearch from '../components/IngredientSearch';
 
 function Wow() {
   const [ingredients, setIngedients] = useState([]);
-  const [newIngredientName, setNewIngredientName] = useState("");
 
-  const addNewIngredient = () => {
-    setIngedients(prevIngredients => [...prevIngredients, { name: newIngredientName, id: crypto.randomUUID() }]);
-    setNewIngredientName('')
+  const addNewIngredient = (newIngredient) => {
+    setIngedients(prevIngredients => [...prevIngredients, { name: newIngredient.label, id: crypto.randomUUID() }]);
   }
   const deleteIngredient = useCallback((ingredientNameToRemove) => {
     setIngedients(prevIngredients => {
@@ -17,10 +15,11 @@ function Wow() {
     });
   }, [setIngedients])
 
+
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px' }}>
-      <input value={newIngredientName} onChange={({ target: { value } }) => { setNewIngredientName(value) }} />
-      <button onClick={addNewIngredient}>Add</button>
+      <h1>What have you got?</h1>
+      <IngredientSearch onSelect={addNewIngredient} />
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '20px', width: '100%' }}>
         {ingredients.map((ingredient) => (
           <Ingredient key={ingredient.id} {...ingredient} onClick={deleteIngredient} />
