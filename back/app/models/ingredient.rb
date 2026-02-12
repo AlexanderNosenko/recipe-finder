@@ -14,4 +14,12 @@ class Ingredient < ApplicationRecord
         threshold: 0.3
       }
     }
+
+  pg_search_scope :search_by_name_stricter,
+    against: :name,
+    using: {
+      trigram: {
+        threshold: 0.6
+      }
+    }
 end

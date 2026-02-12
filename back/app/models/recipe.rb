@@ -11,17 +11,39 @@ class Recipe < ApplicationRecord
 
   def self.search_by_ingredients(ingredient_ids)
     ingredients = Ingredient.where(id: ingredient_ids)
-    similar_ingredient_ids = ingredients.reduce(ingredient_ids) do |acc, ingredient|
-      acc + Ingredient.search_by_name(ingredient.name).limit(20).pluck(:id)
+
+    ingredient_groups = ingredients.each_with_index.map do |ingredient, idx|
+      similar_ids = Ingredient.search_by_name_stricter(ingredient.name)
+                              .limit(10)
+                              .pluck(:id)
+
+      { group_id: idx, ingredient_ids: similar_ids }
     end
 
-    ids = joins(:ingredient_quantities)
-      .select("recipes.id, COUNT(DISTINCT ingredient_quantities.ingredient_id) AS matching_ingredients_count")
-      .where("ingredient_quantities.ingredient_id IN (?)", similar_ingredient_ids)
-      .group("recipes.id")
-      .order("matching_ingredients_count DESC, recipes.ratings DESC NULLS LAST")
-      .limit(10)
-      .map(&:id)
-    Recipe.where(id: ids)
+    values_sql = ingredient_groups.flat_map do |group|
+      group[:ingredient_ids].map do |id|
+        "(#{id}, #{group[:group_id]})"
+      end
+    end.join(", ")
+
+
+    sql = <<~SQL
+      WITH ingredient_groups (ingredient_id, group_id) AS (
+        VALUES #{values_sql}
+      )
+      SELECT
+        recipes.*,
+        COUNT(DISTINCT ig.group_id) AS matching_ingredients_count
+      FROM recipes
+      JOIN ingredient_quantities iq
+        ON iq.recipe_id = recipes.id
+      JOIN ingredient_groups ig
+        ON ig.ingredient_id = iq.ingredient_id
+      GROUP BY recipes.id
+      ORDER BY matching_ingredients_count DESC, recipes.ratings DESC NULLS LAST
+      LIMIT 12
+    SQL
+
+    Recipe.find_by_sql([sql, values_sql])
   end
 end
