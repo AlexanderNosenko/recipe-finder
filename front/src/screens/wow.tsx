@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { Link } from 'react-router'
-import Ingredient from '../components/ingredient';
+import Ingredient from '../components/Ingredient';
 import IngredientSearch from '../components/IngredientSearch';
 import Recipe from '../components/Recipe';
 
@@ -49,7 +49,7 @@ function Wow() {
       </div>
       <button onClick={findRecipies}>Gimme food</button>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '20px', width: '100%' }}>
-        {recipies.map((recipe) => <Recipe key={recipe.id} {...recipe} />)}
+        {recipies.map((recipe) => <Recipe key={recipe.id} availableIngredients={ingredients} {...recipe} />)}
       </div>
       <Link style={{ width: '100%' }} to="/">Take me back now!</Link>
     </div>
