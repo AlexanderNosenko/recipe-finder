@@ -1,3 +1,51 @@
+# 🥗 Recipe Finder
+
+The goal of the application is to help users easily find what they can cook at home with ingredients they have.
+
+## 📌 User Story 1: Provide Available Ingredients
+
+**As a** user
+**I want to** easily provide a list of ingredients I have at home
+**So that** the system can find recipes I can actually cook
+
+### ✅ Acceptance Criteria
+
+- **Given** I am on the ingredients input screen
+  **When** I type the name of ingredient and select it
+  **Then** the ingredient is added to my list
+
+- **Given** an ingredient is already in my list
+  **When** I remove it
+  **Then** it disappears from my list
+
+- Maybe? **Given** no ingredients are added
+  **When** I attempt to find recipes
+  **Then** the system prompts me to add at least one ingredient
+
+## 📌 User Story 2: Find Relevant Recipes
+
+**As a** user
+**I want to** see recipes I can cook with my ingredients, ordered by best match on ingredients and highest rating
+**So that** I can easily choose what to cook
+
+### ✅ Acceptance Criteria
+
+- **Given** I have provided all ingredients i wanted
+  **When** I request recipe suggestions
+  **Then** the system returns recipes with ingredients from my list
+
+- **Given** multiple recipes are returned
+  **When** they are displayed
+  **Then** they are sorted by ingredient match first and rating second
+
+- **Given** some recipes are returned
+  **When** there are displayed
+  **Then** I can see their ratings, title and required ingredients
+
+- Maybe? **Given** no recipes are found
+  **When** I request recipe suggestions
+  **Then** the system informs me and suggests changing my ingredient list
+
 # Problem statement
 
 ### _It's dinner time!_ Create an application that helps users find the most relevant recipes that they can prepare with the ingredients that they have at home
