@@ -1,44 +1,57 @@
 import AsyncSelect from 'react-select/async';
 import type { SingleValue } from 'react-select';
+import debounce from 'lodash.debounce';
 import { searchIngredients } from '../api/ingredients';
+import type { IngredientItem } from '../screens/wow';
 
 export interface IngredientOption {
   label: string;
   value: number;
 }
 
-// TODO: extract typing into propoper ts types
 interface IngredientSearchProps {
   onSelect: (ingredient: IngredientOption) => void;
 }
 
-// TODO: Use query library?TanStack?
-function IngredientSearch({ onSelect }: IngredientSearchProps) {
-  const promiseOptions = (inputValue: string): Promise<IngredientOption[]> =>
-    searchIngredients(inputValue);
+const styles = {
+  container: (baseStyles) => ({
+    ...baseStyles,
+    width: '100%'
+  }),
+  option: (baseStyles) => ({
+    ...baseStyles,
+    color: 'black'
+  }),
+};
 
+const mapResponseToOptions = (data: IngredientItem[]): IngredientOption[] => {
+  return data.map((ingredient) => ({
+    label: ingredient.name,
+    value: ingredient.id,
+  }));
+};
+
+const loadSuggestions = (inputValue: string, callback: (options: IngredientOption[]) => void): void => {
+  searchIngredients(inputValue)
+    .then((data) => callback(mapResponseToOptions(data)))
+};
+
+const debouncedLoadSuggestions = debounce(loadSuggestions, 300);
+
+const noOptionsMessage = ({ inputValue }) =>
+  inputValue.length < 2
+    ? 'Type at least 2 characters'
+    : 'No ingredients found';
+
+
+function IngredientSearch({ onSelect }: IngredientSearchProps) {
   return (
-    // TODO: extract styles
-    // TODO: fix debouncing, should work out of the box
     <AsyncSelect
-      noOptionsMessage={({ inputValue }) =>
-        inputValue.length < 2
-          ? 'Type at least 2 characters'
-          : 'No ingredients found'
-      }
+      noOptionsMessage={noOptionsMessage}
       placeholder="Start typing..."
-      styles={{
-        container: (baseStyles) => ({
-          ...baseStyles,
-          width: '100%'
-        }),
-        option: (baseStyles) => ({
-          ...baseStyles,
-          color: 'black'
-        }),
-      }}
+      styles={styles}
       value={null}
-      loadOptions={promiseOptions}
+      loadOptions={debouncedLoadSuggestions}
       onChange={(selected: SingleValue<IngredientOption>) => {
         if (selected) {
           onSelect(selected);
