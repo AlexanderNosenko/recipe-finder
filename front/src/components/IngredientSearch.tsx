@@ -1,37 +1,26 @@
 import AsyncSelect from 'react-select/async';
+import type { SingleValue } from 'react-select';
+import { searchIngredients } from '../api/ingredients';
+
+export interface IngredientOption {
+  label: string;
+  value: number;
+}
 
 // TODO: extract typing into propoper ts types
 interface IngredientSearchProps {
-  onSelect: (ingredient: { label: string; value: string }) => void;
+  onSelect: (ingredient: IngredientOption) => void;
 }
 
-const mapResponseToOptions = (data: { name: string, id: number }[]) => {
-  return data.map((ingredient) => ({
-    label: ingredient.name,
-    value: ingredient.id
-  }));
-}
-// TODO: extract fetching logic into api service
 // TODO: Use query library?TanStack?
 function IngredientSearch({ onSelect }: IngredientSearchProps) {
-  const promiseOptions = (inputValue: string) => {
-    return fetch('http://localhost:3000/ingredients?query=' + inputValue)
-      .then((response) => response.json())
-      .then((data) => {
-        console.log('Fetched options:', mapResponseToOptions(data));
-        return mapResponseToOptions(data);
-      })
-      .catch((error) => {
-        console.error('Error fetching options:', error);
-        return [];
-      });
-  };
+  const promiseOptions = (inputValue: string): Promise<IngredientOption[]> =>
+    searchIngredients(inputValue);
 
   return (
     // TODO: extract styles
     // TODO: fix debouncing, should work out of the box
     <AsyncSelect
-      debounceTimeout={500}
       noOptionsMessage={({ inputValue }) =>
         inputValue.length < 2
           ? 'Type at least 2 characters'
@@ -50,7 +39,11 @@ function IngredientSearch({ onSelect }: IngredientSearchProps) {
       }}
       value={null}
       loadOptions={promiseOptions}
-      onChange={onSelect}
+      onChange={(selected: SingleValue<IngredientOption>) => {
+        if (selected) {
+          onSelect(selected);
+        }
+      }}
     />
   );
 }

@@ -1,5 +1,21 @@
-function Recipe({ availableIngredients, ...recipe }) {
-  const imageUrl = recipe.image_url ? decodeURIComponent(recipe.image_url.substring(49)) : null;
+interface Ingredient {
+  name: string;
+}
+
+interface RecipeProps {
+  id: number;
+  title: string;
+  image_url: string | null;
+  author: string;
+  ratings: number;
+  prep_time: string;
+  cook_time: string;
+  ingredients: Ingredient[];
+  availableIngredients: Ingredient[];
+}
+
+function Recipe({ availableIngredients, ...recipe }: RecipeProps) {
+  const imageUrl = recipe.image_url ? decodeURIComponent(recipe.image_url.substring(49)) : undefined;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', backgroundColor: 'lightblue', borderRadius: '10px', color: 'black', padding: '10px', width: '30%' }}>
@@ -17,7 +33,7 @@ function Recipe({ availableIngredients, ...recipe }) {
       </div>
       <div>
         {/* {recipe.ingredients.map(({ name }) => name).join(', ')} */}
-        {recipe.ingredients.map(({ name }, index) => {
+        {recipe.ingredients.map(({ name }, index: number) => {
           const match = availableIngredients.filter(({ name: availableIngredientName }) => name.includes(availableIngredientName)).length > 0;
 
           return (

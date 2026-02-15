@@ -1,6 +1,11 @@
 import { memo } from "react";
 
-const Ingredient = memo(({ name, onClick }) => {
+interface IngredientProps {
+  name: string;
+  onClick: (name: string) => void;
+}
+
+const Ingredient = memo(({ name, onClick }: IngredientProps) => {
   return (
     <div style={{ display: 'inline-flex' }}>
       <div style={{ backgroundColor: 'pink', borderRadius: '10px', color: 'black', padding: '5px' }}>{name}</div>

@@ -1,42 +1,33 @@
 import { useCallback, useState } from 'react'
 import { Link } from 'react-router'
-import Ingredient from '../components/Ingredient';
+import Ingredient from '../components/ingredient';
 import IngredientSearch from '../components/IngredientSearch';
+import type { IngredientOption } from '../components/IngredientSearch';
 import Recipe from '../components/Recipe';
+import { findRecipies, type RecipeItem } from '../api/recipies';
 
+export interface IngredientItem {
+  id: number;
+  name: string;
+}
 
 function Wow() {
-  const [ingredients, setIngedients] = useState([]);
-  const [recipies, setRecipies] = useState([]);
+  const [ingredients, setIngedients] = useState<IngredientItem[]>([]);
+  const [recipies, setRecipies] = useState<RecipeItem[]>([]);
 
-  const addNewIngredient = (newIngredient) => {
+  const addNewIngredient = (newIngredient: IngredientOption) => {
     setIngedients(prevIngredients => [...prevIngredients, { name: newIngredient.label, id: newIngredient.value }]);
   }
-  const deleteIngredient = useCallback((ingredientNameToRemove) => {
+  const deleteIngredient = useCallback((ingredientNameToRemove: string) => {
     setIngedients(prevIngredients => {
       return prevIngredients.filter(({ name }) => name != ingredientNameToRemove)
     });
   }, [setIngedients])
 
-  const findRecipies = () => {
-    // TODO:handle array params properly
-    const ingredientsIds = ingredients.map(({ id }) => id).join(',');
-
-    return fetch('http://localhost:3000/recipies?ingredients=' + ingredientsIds)
-      .then((response) => response.json())
-      .then((data) => {
-        if (!data.error) {
-          return setRecipies(data);
-        } else {
-          console.error('Error fetching recipies:', data.error);
-        }
-      })
-      .catch((error) => {
-        console.error('Error fetching options:', error);
-        debugger
-        return [];
-      });
-  }
+  const findAndSetRecipies = async () => {
+    const data = await findRecipies(ingredients.map(({ id }) => id));
+    setRecipies(data);
+  };
 
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px' }}>
@@ -47,9 +38,9 @@ function Wow() {
           <Ingredient key={ingredient.id} {...ingredient} onClick={deleteIngredient} />
         ))}
       </div>
-      <button onClick={findRecipies}>Gimme food</button>
+      <button onClick={findAndSetRecipies}>Gimme food</button>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '20px', width: '100%' }}>
-        {recipies.map((recipe) => <Recipe key={recipe.id} availableIngredients={ingredients} {...recipe} />)}
+        {recipies.map((recipe: RecipeItem) => <Recipe key={recipe.id} availableIngredients={ingredients} {...recipe} />)}
       </div>
       <Link style={{ width: '100%' }} to="/">Take me back now!</Link>
     </div>
