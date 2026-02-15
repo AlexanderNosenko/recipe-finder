@@ -17,23 +17,23 @@ export interface RecipeItem {
   ingredients: IngredientItem[];
 }
 
-export const findRecipies = async (
+export const findRecipes = async (
   ingredientIds: number[],
 ): Promise<RecipeItem[]> => {
   try {
     // TODO:handle array params properly
     const ingredients = ingredientIds.join(',');
-    const response = await fetch(`${BASE_URL}/recipies?ingredients=${ingredients}`);
+    const response = await fetch(`${BASE_URL}/recipes?ingredients=${ingredients}`);
     const data = (await response.json()) as RecipeItem[] | ApiError;
 
     if (Array.isArray(data)) {
       return data;
     }
 
-    console.error('Error fetching recipies:', data.error);
+    console.error('Error fetching recipes:', data.error);
     return [];
   } catch (error) {
-    console.error('Error fetching recipies:', error);
+    console.error('Error fetching recipes:', error);
     return [];
   }
 };

@@ -1,6 +1,6 @@
 require "rails_helper"
 
-describe RecipiesController, type: :controller do
+describe RecipesController, type: :controller do
   render_views
 
   describe "#index" do

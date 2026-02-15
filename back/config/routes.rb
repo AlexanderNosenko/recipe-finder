@@ -6,7 +6,7 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   resources :ingredients, only: [ :index ]
-  resources :recipies, only: [ :index ]
+  resources :recipes, only: [ :index ]
 
   # Defines the root path route ("/")
   # root "posts#index"

@@ -1,4 +1,4 @@
-class RecipiesController < ApplicationController
+class RecipesController < ApplicationController
   def index
     # TODO: sanitise query param
     @recipes =

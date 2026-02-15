@@ -4,7 +4,7 @@ import Ingredient from '../components/ingredient';
 import IngredientSearch from '../components/IngredientSearch';
 import type { IngredientOption } from '../components/IngredientSearch';
 import Recipe from '../components/Recipe';
-import { findRecipies, type RecipeItem } from '../api/recipies';
+import { findRecipes, type RecipeItem } from '../api/recipes';
 
 export interface IngredientItem {
   id: number;
@@ -13,7 +13,7 @@ export interface IngredientItem {
 
 function Wow() {
   const [ingredients, setIngedients] = useState<IngredientItem[]>([]);
-  const [recipies, setRecipies] = useState<RecipeItem[]>([]);
+  const [recipes, setRecipes] = useState<RecipeItem[]>([]);
 
   const addNewIngredient = (newIngredient: IngredientOption) => {
     setIngedients(prevIngredients => [...prevIngredients, { name: newIngredient.label, id: newIngredient.value }]);
@@ -24,9 +24,9 @@ function Wow() {
     });
   }, [setIngedients])
 
-  const findAndSetRecipies = async () => {
-    const data = await findRecipies(ingredients.map(({ id }) => id));
-    setRecipies(data);
+  const findAndSetRecipes = async () => {
+    const data = await findRecipes(ingredients.map(({ id }) => id));
+    setRecipes(data);
   };
 
   return (
@@ -38,9 +38,9 @@ function Wow() {
           <Ingredient key={ingredient.id} {...ingredient} onClick={deleteIngredient} />
         ))}
       </div>
-      <button onClick={findAndSetRecipies}>Gimme food</button>
+      <button onClick={findAndSetRecipes}>Gimme food</button>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '20px', width: '100%' }}>
-        {recipies.map((recipe: RecipeItem) => <Recipe key={recipe.id} availableIngredients={ingredients} {...recipe} />)}
+        {recipes.map((recipe: RecipeItem) => <Recipe key={recipe.id} availableIngredients={ingredients} {...recipe} />)}
       </div>
       <Link style={{ width: '100%' }} to="/">Take me back now!</Link>
     </div>
