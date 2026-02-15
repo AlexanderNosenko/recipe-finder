@@ -47,4 +47,5 @@
 !/back/tmp/storage/.keep
 # Ignore key files for decrypting credentials and more.
 /back/config/*.key
+/back/config/credentials/*.key
 /back/.byebug_history

@@ -1,0 +1,4 @@
+CREATE DATABASE pennylane_production;
+CREATE DATABASE pennylane_production_cache;
+CREATE DATABASE pennylane_production_queue;
+CREATE DATABASE pennylane_production_cable;
