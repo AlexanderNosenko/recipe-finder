@@ -1,15 +1,15 @@
 import { memo } from "react";
+import type { IngredientItem } from "../api/ingredients";
 
-interface IngredientProps {
-  name: string;
-  onClick: (name: string) => void;
+interface IngredientProps extends IngredientItem {
+  onDelete: (ingredient: IngredientItem) => void;
 }
 
-const Ingredient = memo(({ name, onClick }: IngredientProps) => {
+const Ingredient = memo(({ onDelete, ...ingredient }: IngredientProps) => {
   return (
-    <div style={{ display: 'inline-flex' }}>
-      <div style={{ backgroundColor: 'pink', borderRadius: '10px', color: 'black', padding: '5px' }}>{name}</div>
-      <span onClick={() => { onClick(name) }} style={{ margin: '-10px -10px 0 0', cursor: 'pointer', color: 'red' }}>x</span>
+    <div className="ingredient-pill-wrap">
+      <div className="ingredient-pill">{ingredient.name}</div>
+      <span className="ingredient-pill-remove" onClick={() => { onDelete(ingredient) }}>x</span>
     </div>
   )
 })

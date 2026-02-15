@@ -1,9 +1,9 @@
-import fridge from '../../assets/fridge.png'
+import fridge from '../../assets/images/fridge.png'
 
 function Header() {
   return (
     <div>
-        <img src={fridge} className="logo react" alt="Fridge logo" />
+      <img src={fridge} className="logo react" alt="Fridge logo" />
     </div>
   )
 }

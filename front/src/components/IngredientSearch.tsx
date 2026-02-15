@@ -1,8 +1,7 @@
 import AsyncSelect from 'react-select/async';
 import type { SingleValue } from 'react-select';
 import debounce from 'lodash.debounce';
-import { searchIngredients } from '../api/ingredients';
-import type { IngredientItem } from '../screens/wow';
+import { searchIngredients, type IngredientItem } from '../api/ingredients';
 
 export interface IngredientOption {
   label: string;
@@ -20,7 +19,7 @@ const styles = {
   }),
   option: (baseStyles) => ({
     ...baseStyles,
-    color: 'black'
+    color: 'hsl(0, 0%, 20%)'
   }),
 };
 

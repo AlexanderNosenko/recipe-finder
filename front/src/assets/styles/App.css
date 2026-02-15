@@ -1,0 +1,124 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 16em;
+  will-change: filter;
+  transition: filter 300ms;
+  margin-bottom: -30px;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+.hope-page {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.home-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.ingredient-pill-wrap {
+  display: inline-flex;
+  margin-top: 10px;
+}
+
+.ingredient-pill {
+  background-color: pink;
+  border-radius: 10px;
+  color: black;
+  padding: 5px;
+}
+
+.ingredient-pill-remove {
+  margin: -10px -10px 0 0;
+  cursor: pointer;
+  color: red;
+}
+
+.recipe-card {
+  display: flex;
+  flex-direction: column;
+  background-color: lightblue;
+  border-radius: 10px;
+  color: black;
+  padding: 10px;
+  width: 30%;
+}
+
+.recipe-image-wrap {
+  height: 160px;
+}
+
+.recipe-image {
+  height: 160px;
+}
+
+.recipe-meta-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.recipe-ingredient-item {
+  display: inline-flex;
+}
+
+.recipe-ingredient-name {
+  color: black;
+}
+
+.recipe-ingredient-name--match {
+  color: red;
+}
+
+.get-recipes-button {
+  margin-top: 20px;
+}
+
+.footer {
+  color: #888;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  .recipe-card {
+    width: 100%;
+  }
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}

@@ -1,12 +1,7 @@
-import type { IngredientItem } from '../screens/wow';
+import { BASE_URL } from "../constants";
+import type { IngredientItem } from "./ingredients";
 
-const BASE_URL = import.meta.env.VITE_API_URL || '';
-
-interface ApiError {
-  error: string;
-}
-
-export interface RecipeItem {
+export type RecipeItem = {
   id: number;
   title: string;
   image_url: string | null;
@@ -17,21 +12,16 @@ export interface RecipeItem {
   ingredients: IngredientItem[];
 }
 
+// TODO: handle array params in rails convention way?
+
 export const findRecipes = async (
   ingredientIds: number[],
 ): Promise<RecipeItem[]> => {
   try {
-    // TODO:handle array params properly
     const ingredients = ingredientIds.join(',');
     const response = await fetch(`${BASE_URL}/recipes?ingredients=${ingredients}`);
-    const data = (await response.json()) as RecipeItem[] | ApiError;
 
-    if (Array.isArray(data)) {
-      return data;
-    }
-
-    console.error('Error fetching recipes:', data.error);
-    return [];
+    return (await response.json()) as RecipeItem[];
   } catch (error) {
     console.error('Error fetching recipes:', error);
     return [];

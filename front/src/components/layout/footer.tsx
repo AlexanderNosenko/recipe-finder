@@ -1,8 +1,8 @@
 function Footer() {
   return (
-    <p className="read-the-docs">
-      Click on the Vite and React logos to learn more
-    </p>
+    <div className="footer">
+      Hope you found what you were looking for! If not, try changing the ingredients.
+    </div>
   )
 }
 

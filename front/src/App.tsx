@@ -1,9 +1,8 @@
 import { BrowserRouter, Route, Routes } from "react-router"
 import Header from "./components/layout/header"
 import Footer from "./components/layout/footer"
-import NoWow from "./screens/non-wow"
-import Wow from "./screens/wow"
-import './App.css'
+import Home from "./screens/home"
+import './assets/styles/App.css'
 
 
 function App() {
@@ -11,8 +10,7 @@ function App() {
     <BrowserRouter>
       <Header />
       <Routes>
-        <Route index element={<NoWow />} />
-        <Route path="/wow" element={<Wow />} />
+        <Route index element={<Home />} />
       </Routes>
       <Footer />
     </BrowserRouter>

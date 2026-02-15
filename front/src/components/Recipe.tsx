@@ -1,48 +1,38 @@
-interface Ingredient {
-  name: string;
+import type { IngredientItem } from "../api/ingredients";
+import type { RecipeItem } from "../api/recipes";
+
+type RecipeProps = RecipeItem & {
+  availableIngredients: IngredientItem[];
 }
 
-interface RecipeProps {
-  id: number;
-  title: string;
-  image_url: string | null;
-  author: string;
-  ratings: number;
-  prep_time: string;
-  cook_time: string;
-  ingredients: Ingredient[];
-  availableIngredients: Ingredient[];
-}
+const match = (ingredientName: string, availableIngredients: IngredientItem[]) => 
+  availableIngredients.filter(({ name: availableIngredientName }) => ingredientName.includes(availableIngredientName)).length > 0;
+
 
 function Recipe({ availableIngredients, ...recipe }: RecipeProps) {
   const imageUrl = recipe.image_url ? decodeURIComponent(recipe.image_url.substring(49)) : undefined;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', backgroundColor: 'lightblue', borderRadius: '10px', color: 'black', padding: '10px', width: '30%' }}>
+    <div className="recipe-card">
       <div>{recipe.title}</div>
-      <div style={{ height: '160px' }}>
-        <img style={{ height: '160px' }} src={imageUrl} alt={recipe.title} />
+      <div className="recipe-image-wrap">
+        <img className="recipe-image" src={imageUrl} alt={recipe.title} />
       </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+      <div className="recipe-meta-row">
         <div>{recipe.author}</div>
         <div>⭐️{recipe.ratings}</div>
       </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+      <div className="recipe-meta-row">
         <div>Prep:{recipe.prep_time}</div>
         <div>Cook:{recipe.cook_time}</div>
       </div>
       <div>
-        {/* {recipe.ingredients.map(({ name }) => name).join(', ')} */}
-        {recipe.ingredients.map(({ name }, index: number) => {
-          const match = availableIngredients.filter(({ name: availableIngredientName }) => name.includes(availableIngredientName)).length > 0;
-
-          return (
-            <span key={index} style={{display: 'inline-flex'}}>
-              <div style={{ color: match ? 'red' : 'black' }}>{name}</div>
-              {index < recipe.ingredients.length - 1 && ", "}
-            </span>
-          )
-        })}
+        {recipe.ingredients.map(({ name }, index: number) => (
+          <span key={index} className="recipe-ingredient-item">
+            <div className={match(name, availableIngredients) ? "recipe-ingredient-name recipe-ingredient-name--match" : "recipe-ingredient-name"}>{name}</div>
+            {index < recipe.ingredients.length - 1 && ", "}
+          </span>
+        ))}
       </div>
     </div>
   )

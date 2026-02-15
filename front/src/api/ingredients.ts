@@ -1,6 +1,9 @@
-import type { IngredientItem } from '../screens/wow';
+import { BASE_URL } from "../constants";
 
-const BASE_URL = import.meta.env.VITE_API_URL || '';
+export type IngredientItem = {
+  id: number;
+  name: string;
+}
 
 // TODO: Use query library?TanStack?
 export const searchIngredients = async (
