@@ -3,7 +3,7 @@ class RecipiesController < ApplicationController
     # TODO: sanitise query param
     @recipes =
       if params[:ingredients].present?
-        recipes = Recipe.search_by_ingredients(params[:ingredients].split(',').map(&:to_i))
+        recipes = Recipes::SearchByIngredientsService.new(ingredient_ids: ingredient_ids).call
 
         ActiveRecord::Associations::Preloader.new(
           records: recipes,
@@ -13,5 +13,11 @@ class RecipiesController < ApplicationController
       else
         []
       end
+  end
+
+  private
+
+  def ingredient_ids
+    params[:ingredients].split(',').map(&:to_i)
   end
 end
