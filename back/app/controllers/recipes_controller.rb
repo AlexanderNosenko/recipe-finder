@@ -1,8 +1,9 @@
 class RecipesController < ApplicationController
+  MAX_INGREDIENT_IDS = 30
+
   def index
-    # TODO: sanitise query param
     @recipes =
-      if params[:ingredients].present?
+      if ingredient_ids.any?
         recipes = Recipes::SearchByIngredientsService.new(ingredient_ids: ingredient_ids).call
 
         ActiveRecord::Associations::Preloader.new(
@@ -18,6 +19,10 @@ class RecipesController < ApplicationController
   private
 
   def ingredient_ids
-    params[:ingredients].split(',').map(&:to_i)
+    params[:ingredients].to_s.split(",")
+      .map(&:to_i)
+      .select(&:positive?)
+      .uniq
+      .first(MAX_INGREDIENT_IDS)
   end
 end

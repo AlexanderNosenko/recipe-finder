@@ -1,7 +1,13 @@
 class IngredientsController < ApplicationController
+  MAX_QUERY_LENGTH = 100
+
   def index
-    # TODO: sanitise query param
-    # TODO: add trigram index on ingredients.name
-    @ingredients = Ingredient.search_by_name(params[:query])
+    @ingredients = ingredient_name.present? ? Ingredient.search_by_name(ingredient_name) : []
+  end
+
+  private
+
+  def ingredient_name
+    params[:query].to_s.squish.first(MAX_QUERY_LENGTH)
   end
 end

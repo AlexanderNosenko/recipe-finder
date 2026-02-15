@@ -23,7 +23,7 @@ describe RecipesController, type: :controller do
       service = instance_double(Recipes::SearchByIngredientsService, call: [ recipe ])
       allow(Recipes::SearchByIngredientsService).to receive(:new).and_return(service)
 
-      get :index, params: { ingredients: "1,2" }, format: :json
+      get :index, params: { ingredients: "1,2,1,abc,-7" }, format: :json
 
       expect(Recipes::SearchByIngredientsService).to have_received(:new).with(ingredient_ids: [ 1, 2 ])
       expect(service).to have_received(:call)
